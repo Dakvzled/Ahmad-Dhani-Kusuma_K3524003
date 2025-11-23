@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desain Responsif dengan Flexbox</title>
+    <style type="text/css">
+        * {
+            box-sizing: border-box;
+        }
+
+        #wrapper {
+            margin: auto;
+            width: 100%;
+        }
+
+        #header, #footer {
+            padding: 20px;
+            border: 2px solid red;
+            text-align: center;
+        }
+
+        #nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            padding: 20px;
+            border: 2px solid red;
+            gap: 10px;
+        }
+
+        #nav h2 {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .box {
+            flex: 1 1 22%;
+            height: 120px;
+            background: red;
+            color: white;
+            text-align: center;
+            line-height: 120px;
+        }
+
+        /* Untuk layar sedang */
+        @media only screen and (max-width: 1080px) {
+            #nav {
+                justify-content: center;
+            }
+
+            .box {
+                flex: 1 1 45%;
+            }
+        }
+
+        /* Untuk layar kecil */
+        @media only screen and (max-width: 640px) {
+            #nav {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .box {
+                flex: 1 1 100%;
+                width: 90%;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="wrapper">
+        <div id="header">
+            <h2>Header</h2>
+        </div>
+
+        <div id="nav">
+            <h2>Services</h2>
+            <div class="box">BOX 1</div>
+            <div class="box">BOX 2</div>
+            <div class="box">BOX 3</div>
+            <div class="box">BOX 4</div>
+        </div>
+
+        <div id="footer">
+            <h2>Footer</h2>
+        </div>
+    </div>
+
+</body>
+</html>
+

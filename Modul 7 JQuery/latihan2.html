@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jam Digital jQuery</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body {
+            font-family: "Times New Roman", serif;
+            background-color: #f9f9f9;
+            text-align: center;
+            margin-top: 100px;
+        }
+
+        h1 {
+            font-size: 28px;
+            color: #333;
+        }
+
+        h2 {
+            font-size: 40px;
+            margin: 10px 0;
+            color: #000;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            background-color: #b1b1b1;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <center>
+        <h1 id="tanggal"></h1>
+        <h2 id="jam">00:00:00</h2>
+        <button id="start">START/STOP</button>
+    </center>
+
+    <script>
+        $(document).ready(function () {
+            let interval = null; // Menyimpan ID interval
+            let berjalan = false; // Status jam: berjalan / berhenti
+
+            // Fungsi untuk menambah awalan 0 pada angka 1–9
+            function padZero(num) {
+                return num < 10 ? "0" + num : num;
+            }
+
+            // Fungsi menampilkan jam
+            function tampilkanJam() {
+                const now = new Date();
+
+                const hariList = [
+                    "Minggu", "Senin", "Selasa", "Rabu",
+                    "Kamis", "Jumat", "Sabtu"
+                ];
+                const bulanList = [
+                    "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+                    "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+                ];
+
+                const hari = hariList[now.getDay()];
+                const tanggal = now.getDate();
+                const bulan = bulanList[now.getMonth()];
+                const tahun = now.getFullYear();
+
+                const jam = padZero(now.getHours());
+                const menit = padZero(now.getMinutes());
+                const detik = padZero(now.getSeconds());
+
+                $("#tanggal").text(`${hari}, ${tanggal} ${bulan} ${tahun}`);
+                $("#jam").text(`${jam}:${menit}:${detik}`);
+            }
+
+            // Event tombol START/STOP
+            $("#start").click(function () {
+                if (!berjalan) {
+                    interval = setInterval(tampilkanJam, 1000);
+                    tampilkanJam();
+                    berjalan = true;
+                } else {
+                    clearInterval(interval);
+                    berjalan = false;
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

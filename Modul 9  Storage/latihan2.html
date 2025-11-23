@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Storage</title>
+
+    <style>
+        body{
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            transition: 0.3s;
+        }
+
+        /* Dark Mode */
+        body.dark {
+            background-color: #121212;
+            color: white;
+        }
+
+        .label{
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .tulisan{
+            text-align: center;
+            margin: auto;
+            border: 2px solid;
+            width: 50%;
+            position:absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* SWITCH */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #2196F3;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+    </style>
+
+</head>
+<body>
+
+    <div class="tulisan">
+        <h1>Universitas Sebelas Maret</h1>
+        <h2>Pendidikan Teknik Informatika dan Komputer</h2>
+    </div>
+
+    <div class="label">
+        <h3>Dark Mode</h3>
+
+        <!-- SWITCH -->
+        <label class="switch">
+            <input type="checkbox" id="darkSwitch" onchange="ubahTema()">
+            <span class="slider"></span>
+        </label>
+    </div>
+    
+    <script>
+        // Jika ada nilai tema di localStorage, gunakan
+        if (localStorage.getItem("tema") === "dark") {
+            document.body.classList.add("dark");
+            document.getElementById("darkSwitch").checked = true;
+        }
+
+        function ubahTema() {
+            const checkbox = document.getElementById("darkSwitch");
+
+            if (checkbox.checked) {
+                document.body.classList.add("dark");
+                localStorage.setItem("tema", "dark");
+            } else {
+                document.body.classList.remove("dark");
+                localStorage.setItem("tema", "light");
+            }
+        }
+    </script>
+
+</body>
+</html>
